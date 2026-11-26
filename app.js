@@ -402,7 +402,7 @@
 
 
   /* ===== Liste des jeux (choix obligatoire dans la liste) ===== */
-  var GAMES = ["Grand Theft Auto V", "Satisfactory", "ELDEN RING", "Lycans", "Age of Empires IV", "League of Legends", "PUBG: BATTLEGROUNDS", "WARDOGS", "Marathon", "Resonance: A Plague Tale Legacy", "MECCHA CHAMELEON", "Zwift", "Big Walk", "World of Warcraft", "OneState", "Corsair Cove", "Guild Wars 2", "Shift at Midnight", "OK Boomer", "Mewgenics", "Street Fighter 6", "Peekablock", "Farming Simulator 25", "Jackbox Party Packs", "Pizza House Simulator", "Hozy", "Marbles on Stream", "S.O.N.A.R.: Submarine Operators Not Actually Ready", "Subnautica 2", "Counter-Strike", "Minecraft", "DayZ", "Keep Talking and Nobody Explodes", "Hades II"];
+  var GAMES = ["Grand Theft Auto V", "Satisfactory", "ELDEN RING", "Lycans", "Age of Empires IV", "League of Legends", "PUBG: BATTLEGROUNDS", "WARDOGS", "SubaTone", "Resonance: A Plague Tale Legacy", "MECCHA CHAMELEON", "Zwift", "Big Walk", "World of Warcraft", "OneState", "Corsair Cove", "Guild Wars 2", "Shift at Midnight", "OK Boomer", "Mewgenics", "Street Fighter 6", "Peekablock", "Farming Simulator 25", "Jackbox Party Packs", "Pizza House Simulator", "Hozy", "Marbles on Stream", "S.O.N.A.R.: Submarine Operators Not Actually Ready", "Subnautica 2", "Counter-Strike", "Minecraft", "DayZ", "Keep Talking and Nobody Explodes", "Hades II", "Grand Theft Auto VI"];
   var jeu = $('#jeu'), jlist = $('#jeu-list'), jbtn = $('#jeu-btn'), jerr = $('#jeu-err');
   var shown = [], activeIdx = -1;
   function norm(t){ return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
@@ -637,7 +637,7 @@
   var GAME_ART = {
     "Grand Theft Auto V":"32982_IGDB", "ELDEN RING":"512953_IGDB", "Satisfactory":"506456_IGDB", "Lycans":"1494074023_IGDB",
     "Age of Empires IV":"498482_IGDB", "League of Legends":"21779", "WARDOGS":"743893402_IGDB",
-    "Minecraft":"27471_IGDB", "Marathon":"18503_IGDB", "Resonance: A Plague Tale Legacy":"570615518_IGDB", "Zwift":"490959_IGDB",
+    "Minecraft":"27471_IGDB", "Resonance: A Plague Tale Legacy":"570615518_IGDB", "Zwift":"490959_IGDB",
     "Big Walk":"676802825_IGDB", "World of Warcraft":"18122", "OneState":"535020156_IGDB", "Corsair Cove":"596701144_IGDB",
     "OK Boomer":"1922096936_IGDB"
   };
