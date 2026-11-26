@@ -458,8 +458,10 @@
   document.addEventListener('click', function(e){ if(!e.target.closest('.combo')) closeList(); });
 
 
-  /* ===== Clip : uniquement un clip de la chaîne de Tone ===== */
-  var CHANNEL = 'toneeuw';
+  /* ===== Clip : uniquement un clip d'une chaîne de Tone ===== */
+  var CHANNELS = ['toneeuw', 'tone'];     // les deux chaînes acceptées (la liste est aussi dans la fonction serveur)
+  var CHANNEL = CHANNELS[0];
+  function isTone(c){ return CHANNELS.indexOf(c) > -1; }
   var EXEMPLE = 'twitch.tv/toneeuw/clip/NomDuClip';
   function checkClip(raw){
     var v = (raw || '').trim();
@@ -488,18 +490,18 @@
     }
     var channel = segs[0].toLowerCase();
     if(segs[1] !== 'clip' || !segs[2]){
-      if(channel === CHANNEL){
+      if(isTone(channel)){
         return { ok:false, msg:"Ce lien mène à la chaîne de Tone, pas à un clip précis. Ouvre le clip que tu veux choisir et copie son adresse, qui doit ressembler à " + EXEMPLE + "." };
       }
       return { ok:false, msg:"Ce lien n'est pas celui d'un clip, et il ne vient pas de la chaîne de Tone. Seuls les clips de sa chaîne sont acceptés." };
     }
-    if(channel !== CHANNEL){
-      return { ok:false, msg:"Ce clip vient de la chaîne « " + segs[0] + " », pas de celle de Tone. Choisis un clip de sa chaîne (" + CHANNEL + ")." };
+    if(!isTone(channel)){
+      return { ok:false, msg:"Ce clip vient de la chaîne « " + segs[0] + " », pas de celle de Tone. Choisis un clip de l'une de ses chaînes (" + CHANNELS.join(' ou ') + ")." };
     }
     if(!/^[A-Za-z0-9_-]+$/.test(segs[2])){
       return { ok:false, msg:"Le lien du clip semble incomplet ou abîmé. Recopie-le en entier depuis la barre d'adresse." };
     }
-    return { ok:true, url:'https://www.twitch.tv/' + CHANNEL + '/clip/' + segs[2] };
+    return { ok:true, url:'https://www.twitch.tv/' + channel + '/clip/' + segs[2] };
   }
   var clipIn = $('#clip'), clipErr = $('#clip-err');
   clipIn.addEventListener('input', function(){ clipErr.textContent = ''; });
